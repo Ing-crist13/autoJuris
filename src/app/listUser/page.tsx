@@ -7,30 +7,45 @@ import { useRouter } from 'next/navigation';
 import SearchBar from "../components/searchBar";
 
 export default function ListUser(){
-
     const router = useRouter();
-     const handleRegister = () => {
+    
+    const handleRegister = () => {
         router.push('/user');
-        };
+    };
+    
     return(
-    <div className="bg-amber-50"> 
-        <div className=" pb-18 bg-[#16332E]"> 
-                <Header className="object-top mb-30"/>
-        </div>
-        <div className=" flex "> 
-         <div className="object-left w-20 items-center "> 
-            <NavBar/>
-        </div>
-        <div className="flex flex-col bg-white rounded-[2rem] p-12 w-350  max-h-full shadow-xl pb-8 m-20 ms-40  "> 
-           <h1 className="text-3xl font-inter font-light text-center text-gray-800 mb-10 border-b-1 border-b-gray-500 ms-10 me-10 ">Usuários</h1>
-            <div className="flex absolute top-70  items-center ">
-            <SearchBar/>
-            <Button  onClick={handleRegister} className=" absolute left-280"> Cadastrar </Button>
-            </div>
+        <div className="bg-amber-50 min-h-screen"> 
+            <Header />
             
+            <div className="flex pt-16"> 
+                <div> 
+                    <NavBar/>
+                </div>
+                
+                <div className="w-full ml-16 md:ml-22 px-4 py-8"> 
+                    <div className="bg-white rounded-2xl md:rounded-3xl p-6 md:p-8 shadow-xl mx-auto max-w-6xl">
+                        <h1 className="text-2xl md:text-3xl font-light text-center text-gray-800 mb-6 md:mb-8 pb-4 border-b border-gray-300"> 
+                            Usuários
+                        </h1>
+                        
+                        <div className="flex flex-col md:flex-row gap-4 md:gap-6 items-center justify-between mb-6 md:mb-8">
+                            <div className="w-full md:w-auto md:flex-1">
+                                <SearchBar/>
+                            </div>
+                            <div className="w-full md:w-auto">
+                                <Button onClick={handleRegister} className="w-full md:w-auto"> 
+                                    Cadastrar 
+                                </Button>
+                            </div>
+                        </div>
+                        
+                        {/* Aqui viria a lista de usuários */}
+                        <div className="bg-gray-100 rounded-lg p-6 text-center text-gray-500">
+                            Lista de usuários será exibida aqui
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        
-    </div>
-    </div>
-    )
+    );
 }
